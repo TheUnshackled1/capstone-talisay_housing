@@ -22,12 +22,11 @@ The security of the **Integrated Housing Services and Monitoring System (IHSMS)*
 If you discover a security vulnerability or suspect a security flaw within the application:
 
 1. **Do NOT open a public GitHub issue** or publicly disclose the vulnerability.
-2. **Email the Security Team privately**: Send a detailed report to the system maintainer at `jtcoronel.chmsu@gmail.com` or contact the **Talisay City Housing Authority (THA)** directly.
+2. **Email the Security Team privately**: Send a detailed report to the system administrators at `jtcoronel.chmsu@gmail.com` or contact the **Talisay City Housing Authority (THA)** directly.
 3. **Include Key Details**:
-   - Type of issue (e.g., CSRF, Authentication / Authorization Bypass, Privilege Escalation, Information Disclosure, Injection).
+   - Type of issue (e.g., CSRF, Authentication / Authorization Bypass, XSS, Information Disclosure).
    - Step-by-step instructions or proof-of-concept to reproduce the issue.
-   - Affected views, endpoints, forms, or templates.
-   - Potential impact on applicant documents, lot allocations, or system integrity.
+   - Affected views, endpoints, or templates.
 
 ### ⏱️ Response Timeline
 
@@ -42,15 +41,14 @@ If you discover a security vulnerability or suspect a security flaw within the a
 ![Security Architecture Defense Layers](docs/security_architecture.drawio.svg)
 > ✏️ **Draw.io Source File:** [`docs/security_architecture.drawio`](docs/security_architecture.drawio) *(Editable in [Draw.io / app.diagrams.net](https://app.diagrams.net/))*
 
-The system enforces comprehensive multi-layer security controls out of the box:
+The system enforces several security controls out of the box:
 
-- **CSRF Protection**: `django.middleware.csrf.CsrfViewMiddleware` active with `{% csrf_token %}` across 100% of POST forms, reinforced with strict `CSRF_TRUSTED_ORIGINS` validation.
-- **Role-Gated Portal Access**: Discrete staff positions (`second_member`, `fourth_member`, `caretaker`, `field`) protected by `@login_required` decorators, portal role normalization, and view-level authorization checks.
-- **Secure Google OAuth Integration**: Powered by `django-allauth` with OAuth state validation, verified email linking, and defensive callback sanitization.
-- **Document Vault Sanitization**: File uploads restricted by size limits and validated MIME types; PyMuPDF handles server-side document parsing and preview generation securely.
-- **Hardware Isolation for Scanner Integration**: Dynamic Web TWAIN hardware scanner interactions operate strictly inside a local desktop sandbox via localhost service communication, avoiding exposure of raw hardware drivers to remote networks.
-- **Cross-Module Activity Audit Trail**: Real-time staff logging across applicant registration, qualification review, lot awards, inspection reports, and case management for complete accountability.
-- **Environment & Secret Isolation**: Sensitive credentials (`SECRET_KEY`, `DATABASE_URL`, Semaphore API keys, and email configs) loaded dynamically via `.env` / environment variables with zero hardcoded credentials.
+- **CSRF Protection**: `django.middleware.csrf.CsrfViewMiddleware` active with `{% csrf_token %}` tags across 100% of POST forms, reinforced by strict `CSRF_TRUSTED_ORIGINS` validation.
+- **Authentication & Role-Gated Access Control**: Session-based authentication (`SESSION_EXPIRE_AT_BROWSER_CLOSE`, 5-hour lifetime) with `@login_required` and `@verify_position` decorators protecting all staff portals (`second_member`, `fourth_member`, `ronda`, `field`) against URL role-tampering.
+- **Google OAuth & Domain Allowlisting**: Powered by `django-allauth` (`THAAccountAdapter` / `THASocialAccountAdapter`) with cryptographic OAuth state verification, disabled auto-signup (`SOCIALACCOUNT_AUTO_SIGNUP = False`), and strict `GOOGLE_OAUTH_ALLOWED_DOMAINS` validation.
+- **Document Vault Sanitization & Hardware Sandbox**: Server-side document parsing and PDF generation via PyMuPDF (`fitz`) with MIME/size validation, paired with local desktop localhost sandboxing for Dynamic Web TWAIN scanner integration.
+- **Cross-Module Audit Trail**: Every applicant registration, eligibility disposition, CDRRMO/Ronda field verification, lot award, caretaker monitoring report, community case timeline action, and Semaphore `SMSLog` dispatch is recorded with timestamps and staff attribution.
+- **Environment Isolation**: `SECRET_KEY`, `DATABASE_URL`, `GOOGLE_OAUTH_CLIENT_SECRET`, and `SEMAPHORE_API_KEY` load dynamically via `os.environ.get(...)` / `.env` with fallback safety and zero hardcoded production secrets.
 
 ---
 
