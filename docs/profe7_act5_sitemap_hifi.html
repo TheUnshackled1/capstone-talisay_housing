@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PROFE7 ACT #5 - Mobile Dev Sitemap and High Fidelity (CAPSTONE)</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+*{box-sizing:border-box;font-family:'Inter','Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#0f172a;background:#fff}
+.page{width:277mm;height:190mm;page-break-after:always;position:relative;overflow:hidden;padding:2mm}
+.hdr{display:flex;gap:10px;align-items:center;border-bottom:1px solid #999;padding-bottom:5px;margin-bottom:5px}
+.hdr b{font-size:9px;display:block}.hdr small{font-size:8px;color:#1f6fb5;font-weight:bold}
+.meta{font-size:8.5px;border-left:1px solid #888;border-right:1px solid #888;padding:2px 8px;margin-bottom:5px;line-height:1.5}
+h2{font-size:13px;margin:2px 0 6px;color:#1e3a8a}
+.ftr{position:absolute;bottom:0;left:2mm;right:2mm;font-size:8px;border-top:1px solid #aaa;padding-top:3px;display:flex;justify-content:space-between;color:#444}
+/* sitemap */
+.tree{display:flex;flex-direction:column;align-items:center;gap:8px}
+.node{border-radius:8px;padding:6px 10px;font-size:9.5px;text-align:center;min-width:100px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.root{background:linear-gradient(135deg,#1e3a8a,#0f2a5c);color:#fff;font-weight:700;border-bottom:3px solid #D4AF37}
+.m1{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;font-weight:700}
+.m2{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:700}
+.m3{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:700}
+.m0{background:linear-gradient(135deg,#2F6FD6,#1e40af);color:#fff;font-weight:700}
+.m4{background:linear-gradient(135deg,#64748b,#334155);color:#fff;font-weight:700}
+.l3{background:#fff;border:1px solid #cbd5e1;font-size:8.5px;min-width:128px;text-align:left}
+.l3.t{border-left:4px solid #14b8a6}.l3.a{border-left:4px solid #f59e0b}.l3.v{border-left:4px solid #8b5cf6}.l3.b{border-left:4px solid #2F6FD6}.l3.g{border-left:4px solid #64748b}
+.row{display:flex;gap:12px;justify-content:center;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:5px;align-items:center}
+.ln{width:2px;height:10px;background:#94a3b8}
+.legend{font-size:8px;margin-top:6px;color:#475569}
+/* phones */
+.grid{display:flex;gap:9mm;justify-content:center}
+.cell{width:60mm;text-align:center;font-size:9px;font-weight:700;color:#1e3a8a}
+.dev{width:58mm;height:122mm;border:3px solid #111827;border-radius:20px;margin:4px auto;background:#f1f5f9;overflow:hidden;position:relative;text-align:left;font-weight:400;color:#0f172a;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.st{display:flex;justify-content:space-between;font-size:6.5px;font-weight:700;padding:5px 12px 2px;background:#fff}
+.top{background:#fff;padding:4px 8px;display:flex;align-items:center;gap:5px;font-size:8px;font-weight:700;border-bottom:2px solid #D4AF37}
+.top i{display:block;width:10px;height:7px;border-top:2px solid #0f172a;border-bottom:2px solid #0f172a;position:relative}.top i:after{content:"";position:absolute;top:1.5px;left:0;right:0;border-top:2px solid #0f172a}
+.body{padding:6px 7px;font-size:7px}
+.date{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:1px 6px;font-size:6.5px;font-weight:700;margin-bottom:5px;float:right}
+.hero{clear:both;background:linear-gradient(180deg,#ecfdf5,#fff);border-top:3px solid #10b981;border-radius:7px;padding:6px;text-align:center;font-weight:800;color:#064e3b;font-size:8px;margin-bottom:5px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hero small{display:block;font-weight:600;color:#047857;font-size:6.5px}
+.kpi{display:flex;gap:6px;align-items:center;border-radius:7px;padding:5px 6px;margin-bottom:4px;font-size:6px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid}
+.kpi b{display:block;font-size:12px;letter-spacing:0;color:#0f172a}
+.kpi .ic{width:18px;height:18px;border-radius:5px;flex:none}
+.k-b{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}.k-b .ic{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.k-g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.k-g .ic{background:linear-gradient(135deg,#10b981,#047857)}
+.k-v{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}.k-v .ic{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.k-a{background:#fffbeb;border-color:#fde68a;color:#b45309}.k-a .ic{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.card{background:#fff;border:1px solid #a7f3d0;border-top:3px solid #10b981;border-radius:7px;padding:6px;margin-bottom:5px;box-shadow:0 1px 3px rgba(0,0,0,.08);line-height:1.5}
+.pill{display:inline-block;background:#047857;color:#fff;border-radius:8px;padding:1px 6px;font-size:5.8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chip{display:inline-block;border-radius:8px;padding:0 5px;font-size:6px;font-weight:700}
+.c-y{background:#fef3c7;color:#92400e}.c-o{background:#ffedd5;color:#c2410c}.c-g{background:#d1fae5;color:#065f46}.c-b{background:#dbeafe;color:#1e40af}
+.btn{display:block;text-align:center;border-radius:6px;padding:5px;font-weight:700;font-size:7.5px;margin:4px 0;color:#fff;background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 2px 5px rgba(5,150,105,.35)}
+.btn.bl{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 2px 5px rgba(37,99,235,.35)}
+.btn.rd{background:linear-gradient(135deg,#f43f5e,#be123c)}
+.btn.ol{background:#fff;color:#334155;border:1px solid #cbd5e1;box-shadow:none}
+.in{border:1px solid #cbd5e1;border-radius:5px;background:#fff;height:15px;margin:2px 0 5px;font-size:6px;color:#94a3b8;padding:3px 5px}
+.lb{font-size:6px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:.04em}
+.hero2{background:linear-gradient(160deg,#1e3a8a,#0f2a5c);color:#fff;text-align:center;padding:14px 8px 10px;border-top:3px solid #D4AF37}
+.hero2 .lg{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.hero2 b{font-size:11px;display:block}.hero2 span{font-size:5.8px;color:#fde68a;font-weight:700;letter-spacing:.06em}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:9px;padding:1px 7px;font-size:6px;margin-top:4px}
+.sb{background:linear-gradient(180deg,#1e3a8a,#17306d);color:#fff;position:absolute;top:0;left:0;bottom:0;width:72%;padding:12px 8px;font-size:7.5px}
+.sb .it{display:flex;align-items:center;gap:6px;padding:5px;border-radius:6px;margin:3px 0;font-weight:600}
+.sb .it.on{background:rgba(255,255,255,.15);border-left:3px solid #D4AF37}
+.sb .ib{width:14px;height:14px;border-radius:4px;flex:none}
+.dim{position:absolute;top:0;right:0;bottom:0;width:28%;background:rgba(15,23,42,.45)}
+.acc{background:#fff;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:4px;overflow:hidden}
+.acc h4{margin:0;padding:4px 6px;font-size:6.2px;text-transform:uppercase;letter-spacing:.1em;color:#064e3b;background:#ecfdf5;font-weight:800}
+.acc div{padding:4px 6px;font-size:6.5px;line-height:1.5}
+.photo{height:30px;border-radius:5px;background:linear-gradient(135deg,#cbd5e1,#94a3b8);margin-bottom:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
+.mhd{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:7px 8px;font-size:8px;font-weight:700;border-bottom:3px solid #b45309;display:flex;justify-content:space-between}
+.tog{display:flex;gap:4px}.tog span{flex:1;text-align:center;padding:4px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-weight:700;font-size:6.8px}.tog .s{background:linear-gradient(180deg,#10b981,#059669);color:#fff;border-color:#047857}
+.chk{display:flex;gap:4px;align-items:center;margin:2px 0}.chk u{display:inline-block;width:8px;height:8px;border-radius:2px;background:#10b981;text-decoration:none}
+.ov{position:absolute;inset:0;background:rgba(15,23,42,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:14%;background:#f1f5f9;border-radius:14px 14px 0 0;overflow:hidden}
+.lg svg{display:block}body.single .page{display:none}body.single .page.on{display:block;page-break-after:auto}.page:nth-of-type(1) .tree{zoom:1.3}.page:nth-of-type(2) .grid,.page:nth-of-type(3) .grid{zoom:1.22}.page:nth-of-type(4) .grid{zoom:1.06}.nav{font-size:8px;margin-top:4px;color:#475569}
+</style></head><body>
+
+<!-- PAGE 1 SITEMAP -->
+<div class="page">
+ <div class="hdr"><div><b>Carlos Hilado Memorial State University - Talisay</b><b>College of Computer Studies</b><small>Bachelor of Science in Information Systems</small></div></div>
+ <div class="meta">NAME: <b>JOHN TYRONE P. CORONEL &nbsp;-&nbsp; DHENBY GRACE TABUADA &nbsp;-&nbsp; MERYL BIVOSO</b> &nbsp;&nbsp;&nbsp; CLASS: BSIS 4C<br>ACTIVITY: <b>PROFE7 - ACT #5 - Mobile Dev Sitemap and High Fidelity (CAPSTONE)</b></div>
+ <h2>A. Sitemap — IHSMS Field Inspector (Ronda) Mobile App</h2>
+ <div class="tree">
+  <div class="node root"><span style="display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:6px;padding:2px 5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10" stroke="#2F9BD6"/><path d="M5 10V20C5 20.55 5.45 21 6 21H18C18.55 21 19 20.55 19 20V10" stroke="#14B8A6"/><path d="M9 21V15" stroke="#D4AF37"/><path d="M15 21V11" stroke="#D4AF37"/></svg></span> IHSMS – Field Inspector App<br><small style="font-weight:400;color:#fde68a">Talisay City Housing Authority</small></div>
+  <div class="ln"></div>
+  <div class="row">
+   <div class="col"><div class="node m0">🔐 Login<br><small style="font-weight:400">role = field_inspector</small></div><div class="ln"></div>
+    <div class="node l3 b">Username / Password</div><div class="node l3 b">Sign in with Google</div><div class="node l3 b">Back to Homepage</div></div>
+   <div class="col"><div class="node root" style="background:linear-gradient(135deg,#334155,#1e293b)">☰ Side Menu — Field Operations</div><div class="ln"></div>
+    <div class="row" style="gap:8px">
+     <div class="col"><div class="node m1">📍 1. Field Inspection<br>(Dashboard)</div><div class="ln"></div>
+      <div class="node l3 t">KPI: Total / Verified / Completed Today</div>
+      <div class="node l3 t">Verification Card (applicant list)</div>
+      <div class="node l3 t">Verification Form Modal<br>• Applicant declaration<br>• CDRRMO certification<br>• Site photos • Submit</div>
+      <div class="node l3 t">Certified Applicants Modal</div>
+      <div class="node l3 t">Today's Field Summary Modal</div></div>
+     <div class="col"><div class="node m2">▦ 2. Lot Monitoring<br>(Monitoring Dashboard)</div><div class="ln"></div>
+      <div class="node l3 a">KPI: Total / Completed / Scheduled</div>
+      <div class="node l3 a">Task Card (unit, due date, status)</div>
+      <div class="node l3 a">Early Inspection Confirm</div>
+      <div class="node l3 a">Monitoring Report Modal<br>→ Confirm Submit → Success</div>
+      <div class="node l3 a">KPI Modals: Scheduled / Completed / Active Units</div></div>
+     <div class="col"><div class="node m3">📄 3. Cases<br>(Case Recording)</div><div class="ln"></div>
+      <div class="node l3 v">KPI: Total / Pending / Resolved</div>
+      <div class="node l3 v">Case List (cards)</div>
+      <div class="node l3 v">Log Settled Incident → Settled Incident Log</div>
+      <div class="node l3 v">Case Recording Sheet (new case)</div>
+      <div class="node l3 v">Case Details: Evidence • Investigation • Referral • Settlement</div>
+      <div class="node l3 v">Drawers: Resolved / Settled on-site</div></div>
+    </div></div>
+   <div class="col"><div class="node m4">👤 Profile / Logout</div><div class="ln"></div><div class="node l3 g">User name + role (Ronda)</div><div class="node l3 g">Logout → Login</div></div>
+  </div>
+ </div>
+ <div class="legend">Flow: Login → Field Inspection (default landing) → Side Menu → Lot Monitoring / Cases → Logout. &nbsp; Colors: <b style="color:#0d9488">teal</b> = Field Inspection, <b style="color:#d97706">amber</b> = Lot Monitoring, <b style="color:#6d28d9">violet</b> = Cases.</div>
+ <div class="ftr"><span>Manuel M. Buncio, WIT</span><span>PROFE7 · Web Design Authoring</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+ <h2>B. High Fidelity Wireframes (1/3) — Login, Field Inspection, Side Menu</h2>
+ <div class="grid">
+  <div class="cell">1. Login
+   <div class="dev"><div class="st"><span>11:06</span><span>▮▮▮ ▰</span></div>
+    <div class="hero2"><div class="lg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10" stroke="#2F9BD6"/><path d="M5 10V20C5 20.55 5.45 21 6 21H18C18.55 21 19 20.55 19 20V10" stroke="#14B8A6"/><path d="M9 21V15" stroke="#D4AF37"/><path d="M15 21V11" stroke="#D4AF37"/></svg></div><b>IHSMS</b><span>INTEGRATED HOUSING SERVICES AND<br>MONITORING SYSTEM</span><br><small style="font-size:6px;color:#cbd5e1">Talisay City Housing Authority</small><br><span class="badge">👤 Field Inspector</span></div>
+    <div class="body" style="background:#fff;height:100%">
+     <div class="lb">Username</div><div class="in">👤 Enter your username</div>
+     <div class="lb">Password</div><div class="in">🔒 Enter your password &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👁</div>
+     <div class="btn" style="background:linear-gradient(135deg,#1e3a8a,#0f2a5c);box-shadow:0 2px 5px rgba(30,58,138,.4)">SIGN IN ›</div>
+     <div style="text-align:center;color:#94a3b8;font-size:6px;margin:5px 0">─── OR CONTINUE WITH GOOGLE ───</div>
+     <div class="btn ol"><b style="color:#4285f4">G</b> &nbsp;Sign in with Google</div>
+     <div style="text-align:center;color:#64748b;font-size:6.5px;margin-top:6px">‹ Back to Homepage</div></div></div></div>
+  <div class="cell">2. Field Inspection (Dashboard)
+   <div class="dev"><div class="st"><span>11:06</span><span>▮▮▮ ▰</span></div>
+    <div class="top"><i></i>| Field Inspection</div>
+    <div class="body"><span class="date">📅 Thu, Nov 19, 2026</span>
+     <div class="hero">● Field Inspection<small>Hazard-area field verification.</small></div>
+     <div class="kpi k-b"><span class="ic"></span><div>Total<b>1</b></div></div>
+     <div class="kpi k-g"><span class="ic"></span><div>Verified<b>15</b></div></div>
+     <div class="kpi k-v"><span class="ic"></span><div>Completed today<b>0</b></div></div>
+     <div class="card"><span class="pill">● Field Inspection</span><br><b style="color:#1e3a8a">VERIFICATION #1</b><br>Applicant: <b>Juan Dela Cruz</b><br>Barangay: Cabatangan · Hazard: Flood-prone<div class="btn">Verify</div></div></div></div></div>
+  <div class="cell">3. Side Menu
+   <div class="dev"><div class="st"><span>11:07</span><span>▮▮▮ ▰</span></div>
+    <div class="top"><i></i>| Case Recording</div>
+    <div class="sb" style="top:0;padding-top:10px"><div style="display:flex;gap:6px;align-items:center;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:7px;margin-bottom:7px"><span class="ib" style="background:#fff;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10" stroke="#2F9BD6"/><path d="M5 10V20C5 20.55 5.45 21 6 21H18C18.55 21 19 20.55 19 20V10" stroke="#14B8A6"/><path d="M9 21V15" stroke="#D4AF37"/><path d="M15 21V11" stroke="#D4AF37"/></svg></span><div><b style="font-size:8px">IHSMS</b><br><span style="color:#fde68a;font-size:6px;font-weight:700">FIELD INSPECTOR</span></div></div>
+     <div style="font-size:5.8px;letter-spacing:.12em;color:#93c5fd;margin:6px 0 3px">FIELD OPERATIONS</div>
+     <div class="it"><span class="ib" style="background:#14b8a6"></span>Field Inspection</div>
+     <div class="it"><span class="ib" style="background:#f59e0b"></span>Lot Monitoring</div>
+     <div class="it on"><span class="ib" style="background:#8b5cf6"></span>Cases</div>
+     <div style="position:absolute;bottom:10px;left:8px;right:8px"><div class="it" style="background:rgba(255,255,255,.12)"><span class="ib" style="background:#f59e0b;border-radius:50%;text-align:center;font-size:7px;color:#fff">N</span><div>Nonoy Cura<br><span style="color:#fde68a;font-size:5.5px">RONDA (FIELD PERSONNEL)</span></div></div><div class="it" style="background:rgba(244,63,94,.25);justify-content:center">⎋ Logout</div></div></div>
+    <div class="dim"></div></div></div>
+ </div>
+ <div class="ftr"><span>Manuel M. Buncio, WIT</span><span>PROFE7 · Web Design Authoring</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+ <h2>C. High Fidelity Wireframes (2/3) — Verification Form &amp; Lot Monitoring</h2>
+ <div class="grid">
+  <div class="cell">4. Verification Form (modal)
+   <div class="dev"><div class="st"><span>11:06</span><span>▮▮▮ ▰</span></div>
+    <div class="mhd"><span>Hazard-area field verification</span><span>✕</span></div>
+    <div class="body">
+     <div class="acc"><h4>▾ Applicant declaration</h4><div>Juan Dela Cruz · Brgy. Cabatangan<br>Hazard: <span class="chip c-y">Flood-prone area</span><br>Location: Riverbank, Purok 3</div></div>
+     <div class="acc"><h4>▾ CDRRMO certification status</h4><div><div class="tog"><span class="s">✓ Certified</span><span>Not certified</span></div></div></div>
+     <div class="lb">Inspection remarks</div><div class="in" style="height:24px">Site confirmed along river bank…</div>
+     <div class="acc"><h4>▾ Site photos</h4><div style="display:flex;gap:3px"><div class="photo" style="flex:1">▲</div><div class="photo" style="flex:1">▲</div><div class="photo" style="flex:1;background:#e2e8f0;color:#64748b">＋</div></div></div>
+     <div class="btn">✓ Submit Verification</div></div></div></div>
+  <div class="cell">5. Lot Monitoring
+   <div class="dev"><div class="st"><span>11:06</span><span>▮▮▮ ▰</span></div>
+    <div class="top"><i></i>| Field Inspection</div>
+    <div class="body"><span class="date">📅 Thu, Nov 19, 2026</span>
+     <div class="kpi k-b" style="clear:both"><span class="ic"></span><div>Total<b>1</b></div></div>
+     <div class="kpi k-g"><span class="ic"></span><div>Completed<b>5</b></div></div>
+     <div class="kpi k-a"><span class="ic"></span><div>Scheduled tasks<b>1</b></div></div>
+     <div class="card"><span class="pill">● Caretaker monitoring desk</span><br>
+      <b style="color:#1e3a8a">TASK #1</b> <span class="chip c-y" style="float:right">120 Day</span><br><div style="text-align:center;font-weight:800;color:#1e3a8a;margin:2px 0">HENRIETTA BACUNA</div>
+      Location: <b>Block 2 Lot 3</b> · Cabatangan Hope Village<br>Due Date: <b>May 15, 2027</b><br>Status: <span class="chip c-o">UPCOMING</span><br>Handled by: Lourynin Joie Tingson
+      <div class="btn bl">Start Inspection</div></div></div></div></div>
+  <div class="cell">6. Monitoring Report (modal)
+   <div class="dev"><div class="st"><span>11:08</span><span>▮▮▮ ▰</span></div>
+    <div class="mhd"><span>Caretaker monitoring report</span><span>✕</span></div>
+    <div class="body">
+     <div class="acc"><h4>▾ Unit / beneficiary</h4><div>Henrietta Bacuna<br>Block 2 Lot 3 · Due May 15, 2027</div></div>
+     <div class="acc"><h4>▾ Inspection checklist</h4><div><div class="chk"><u></u>Unit occupied by awardee</div><div class="chk"><u></u>Structure in good condition</div><div class="chk"><u style="background:#e2e8f0"></u>Violations observed</div></div></div>
+     <div class="lb">Remarks</div><div class="in" style="height:22px">No issues found…</div>
+     <div class="photo">▲ Photo evidence</div>
+     <div class="btn">Submit Report</div>
+     <div class="card" style="margin-top:4px;text-align:center;border-color:#e2e8f0">Submit monitoring report?<br><span class="chip c-b">Cancel</span> <span class="chip c-g">Confirm</span></div></div></div></div>
+ </div>
+ <div class="ftr"><span>Manuel M. Buncio, WIT</span><span>PROFE7 · Web Design Authoring</span></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+ <h2>D. High Fidelity Wireframes (3/3) — Case Recording</h2>
+ <div class="grid" style="gap:5mm">
+  <div class="cell" style="width:60mm">7. Cases (list)
+   <div class="dev"><div class="st"><span>11:07</span><span>▮▮▮ ▰</span></div>
+    <div class="top"><i></i>| Case Recording</div>
+    <div class="body"><span class="date">📅 Thu, Nov 19, 2026</span>
+     <div class="hero" style="margin-top:0">● Case Recording</div>
+     <div class="kpi k-b"><span class="ic"></span><div>Total list<b>12</b></div></div>
+     <div class="kpi k-a"><span class="ic"></span><div>Pending review<b>4</b></div></div>
+     <div class="kpi k-g"><span class="ic"></span><div>Resolved<b>1</b></div></div>
+     <div class="card"><span class="pill">● Case recording desk</span><div class="btn bl">Log settled incident</div><div class="btn ol">＋ New case</div><b>CASE-0012</b> <span class="chip c-y">Pending</span></div></div></div></div>
+  <div class="cell" style="width:60mm">8. Case Recording Sheet
+   <div class="dev"><div class="st"><span>11:07</span><span>▮▮▮ ▰</span></div>
+    <div class="mhd"><span>Case Recording Sheet</span><span>✕</span></div>
+    <div class="body">
+     <div class="lb">Complainant</div><div class="in">Full name</div>
+     <div class="lb">Subject</div><div class="in">Full name</div>
+     <div class="lb">Incident type · Date</div><div class="in">Select type… · dd/mm/yyyy</div>
+     <div class="lb">Details</div><div class="in" style="height:28px"></div>
+     <div class="acc"><h4>Evidence intake</h4><div style="display:flex;gap:3px"><div class="photo" style="flex:1;height:22px">▲</div><div class="photo" style="flex:1;height:22px;background:#e2e8f0;color:#64748b">＋</div></div></div>
+     <div class="btn">Save Case</div></div></div></div>
+  <div class="cell" style="width:60mm">9. Case Details
+   <div class="dev"><div class="st"><span>11:08</span><span>▮▮▮ ▰</span></div>
+    <div class="mhd"><span>CASE-0012</span><span>✕</span></div>
+    <div class="body">
+     <div class="acc"><h4>Uploaded evidence</h4><div><div class="photo" style="height:22px">▲</div></div></div>
+     <div class="acc"><h4>Investigation</h4><div>Findings and investigator notes…</div></div>
+     <div class="acc"><h4>Referral</h4><div>Agency: Barangay · Date: Nov 19, 2026</div></div>
+     <div class="acc"><h4>Settlement</h4><div>Outcome: <span class="chip c-g">Settled</span><br>Remarks…</div></div>
+     <div class="btn">✓ Mark Resolved</div></div></div></div>
+  <div class="cell" style="width:60mm">10. Settled Incident Log
+   <div class="dev"><div class="st"><span>11:08</span><span>▮▮▮ ▰</span></div>
+    <div class="mhd"><span>Settled Incident Log</span><span>✕</span></div>
+    <div class="body">
+     <div class="acc"><h4>▾ Complainant</h4><div><div class="in">Name</div></div></div>
+     <div class="acc"><h4>▾ Subject</h4><div><div class="in">Name</div></div></div>
+     <div class="acc"><h4>▾ Incident details</h4><div><div class="in">Incident</div><div class="in" style="height:22px">Resolution on-site…</div></div></div>
+     <div class="btn">Save Log</div></div></div></div>
+ </div>
+ <div class="nav">Navigation: Cases → [New case] → Recording Sheet • Case card → Case Details • [Log settled incident] → Settled Incident Log • Drawers: Resolved cases / Settled on-site.</div>
+ <div class="ftr"><span>Manuel M. Buncio, WIT</span><span>PROFE7 · Web Design Authoring</span></div>
+</div>
+<script>var m=location.hash.match(/p(\d)/);if(m){document.body.className="single";document.querySelectorAll(".page")[m[1]-1].className+=" on"}</script></body></html>
