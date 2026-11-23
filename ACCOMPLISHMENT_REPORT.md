@@ -64,7 +64,7 @@ Engineered automated document generation and reporting modules within the IHSMS 
 ##### **Figure 9.3: System-Generated Official Housing Application Form (Page 2)**
 ![Official Application Form Page 2](accomplishments-images/09_housing_application_form_page2.png)
 
-##### **Figure 9.4: Applicant Evaluation Pre-check & Verification Summary**
+
 ![Evaluation Pre-check Summary](accomplishments-images/09_evaluation_precheck_summary.png)
 
 ---
