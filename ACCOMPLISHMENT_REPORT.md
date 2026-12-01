@@ -4,7 +4,7 @@
 
 ### **4. Developed the Integrated Housing Services and Monitoring System (IHSMS) for recording, evaluating, and monitoring socialized housing applicants and relocation unit occupancy.**
 
-#### **Description & System Overview**
+
 Designed, developed, and deployed the central **Integrated Housing Services and Monitoring System (IHSMS)** for the **Talisay City Housing Authority (THA)** to streamline the end-to-end socialized housing lifecycle. The platform transitions manual, paper-heavy workflows into an auditable digital ecosystem — encompassing citizen walk-in registration, digital document scanning, multi-tier eligibility evaluation, lot awarding, and ongoing occupancy monitoring across relocation sites (such as GK Cabatangan).
 
 #### **Key Features & Capabilities**
@@ -64,7 +64,7 @@ Engineered automated document generation and reporting modules within the IHSMS 
 ##### **Figure 9.3: System-Generated Official Housing Application Form (Page 2)**
 ![Official Application Form Page 2](accomplishments-images/09_housing_application_form_page2.png)
 
-##### **Figure 9.4: Applicant Evaluation Pre-check & Verification Summary**
+
 ![Evaluation Pre-check Summary](accomplishments-images/09_evaluation_precheck_summary.png)
 
 ---
